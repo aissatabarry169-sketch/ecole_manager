@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang='fr'>
+    <head>
+        <meta charset='UTF-8'>
+        <title>Home</title>
+    </head>
+    <body>
+        <h1>Bienvenue dans  School Manager{{ ecole_name }}</h1>
+        <p>Etablissement  ecole normale de dakar: {{ ecole_name }}</p>
+        <p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
+        <p>dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
+        <a href='/students/'>Liste etudiants</a>
+    </body>
+    </html>
