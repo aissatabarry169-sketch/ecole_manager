@@ -36,6 +36,8 @@
         {% block content %}{% endblock %} 
     </main> 
   
-    <footer>School Manager · Projet de formation Django</footer> 
+    <footer>School Manager · Projet de formation Django</footer>
+    {% for message in messages %} 
+    <p class="message {{ message.tags }}">{{ message }}</p> {% endfor %}  
 </body> 
 </html>
