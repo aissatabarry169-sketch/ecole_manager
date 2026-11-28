@@ -7,7 +7,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .forms import StudentForm 
 from .models import Student 
 from django.contrib import messages
-
+from django.contrib.auth.decorators import login_required 
+ 
 
 def student_list(request):
     query = request.GET.get("q", "")
@@ -71,3 +72,10 @@ def student_delete(request, id):
         return redirect("students:list") 
     context = {"student": student} 
     return render(request, "students/student_confirm_delete.html", context)
+
+
+@login_required
+def student_detail(request, id):  
+    student = get_object_or_404(Student, id=id)
+    return render(request, "students/student_detail.html",   
+    {"student": student}) 
